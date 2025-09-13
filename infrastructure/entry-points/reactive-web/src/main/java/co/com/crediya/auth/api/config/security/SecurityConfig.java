@@ -9,10 +9,10 @@ import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 
-import co.com.crediya.auth.api.config.Routes;
 import co.com.crediya.auth.api.config.security.implementations.JwtSecurityContextRepository;
 import co.com.crediya.auth.api.config.security.implementations.UserDetailsServiceImp;
 import co.com.crediya.auth.api.config.security.utils.PasswordEncoderImp;
+import co.com.crediya.auth.api.helper.RestConstants;
 import co.com.crediya.auth.model.RoleConstants;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,10 +22,8 @@ import reactor.core.publisher.Mono;
 @RequiredArgsConstructor
 @Slf4j
 public class SecurityConfig {
-
   private final UserDetailsServiceImp userDetailsServiceImp;
   private final JwtSecurityContextRepository securityContextRepository;
-  private final Routes routes;
 
   public static final String SWAGGER_PATH = "/swagger-ui.html";
   public static final String SWAGGER_PATH_1 = "/swagger-ui/**";
@@ -57,7 +55,7 @@ public class SecurityConfig {
 
   private void configureAuthorization(ServerHttpSecurity.AuthorizeExchangeSpec exchanges) {
     exchanges
-        .pathMatchers(loginPath())
+        .pathMatchers(RestConstants.AuthAPI.LOGIN)
         .permitAll()
         .pathMatchers(SWAGGER_PATH)
         .permitAll()
@@ -67,7 +65,7 @@ public class SecurityConfig {
         .permitAll()
         .pathMatchers(ACTUATOR_PATHS)
         .permitAll()
-        .pathMatchers(usersPath())
+        .pathMatchers(RestConstants.UserAPI.USERS)
         .hasAnyAuthority(RoleConstants.MANAGER, RoleConstants.ADMIN)
         .anyExchange()
         .authenticated();
@@ -85,17 +83,5 @@ public class SecurityConfig {
   @Bean
   public PasswordEncoder passwordEncoder() {
     return new PasswordEncoderImp().getEncoder();
-  }
-
-  private String buildFullPath(String path) {
-    return String.format("%s%s", routes.getPaths().getBase(), path);
-  }
-
-  private String usersPath() {
-    return buildFullPath(routes.getPaths().getUsers());
-  }
-
-  private String loginPath() {
-    return buildFullPath(routes.getPaths().getLogin());
   }
 }
