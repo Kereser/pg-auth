@@ -9,6 +9,7 @@ import io.r2dbc.pool.ConnectionPool;
 import io.r2dbc.pool.ConnectionPoolConfiguration;
 import io.r2dbc.postgresql.PostgresqlConnectionConfiguration;
 import io.r2dbc.postgresql.PostgresqlConnectionFactory;
+import io.r2dbc.postgresql.client.SSLMode;
 
 @Configuration
 public class PostgresSQLConnectionPool {
@@ -25,6 +26,7 @@ public class PostgresSQLConnectionPool {
             .database(properties.database())
             .username(properties.username())
             .password(properties.password())
+            .sslMode(SSLMode.REQUIRE)
             .build();
 
     ConnectionPoolConfiguration poolConfiguration =
