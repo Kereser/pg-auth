@@ -1,6 +1,5 @@
 package co.com.crediya.auth.api;
 
-import co.com.crediya.auth.api.helper.RestConstants;
 import org.springframework.boot.actuate.endpoint.annotation.ReadOperation;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -10,6 +9,7 @@ import org.springframework.web.reactive.function.server.ServerResponse;
 
 import co.com.crediya.auth.api.dto.CreateUserDTORequest;
 import co.com.crediya.auth.api.dto.FindAllUsersFiltersDTORequest;
+import co.com.crediya.auth.api.helper.RestConstants;
 import co.com.crediya.auth.api.helper.UserRestMapper;
 import co.com.crediya.auth.model.user.User;
 import co.com.crediya.auth.model.user.dto.UserResponseDTO;
@@ -63,7 +63,8 @@ public class UserHandler {
     try {
       idNumberVariable = req.pathVariable(RestConstants.UserAPI.PathVar.ID_NUMBER);
     } catch (IllegalArgumentException ex) {
-      throw new MissingRequiredParam(RestConstants.UserAPI.PathVar.ID_NUMBER, "Required to find user by idNumber");
+      throw new MissingRequiredParam(
+          RestConstants.UserAPI.PathVar.ID_NUMBER, "Required to find user by idNumber");
     }
 
     return findByIdNumberUseCase
