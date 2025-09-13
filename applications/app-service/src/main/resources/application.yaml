@@ -24,23 +24,11 @@ management:
     health:
       probes:
         enabled: true
-
 cors:
-  allowed-origins: "http://localhost:4200,http://localhost:8080"
-
+  allowed-origins: "http://localhost:4200,http://localhost:8080,http://public-backend-alb-1896770312.us-east-2.elb.amazonaws.com"
 jwt:
   secret: Sikret00-2$$_32.,/>>/SfgdskjlXDSF<>????94534906--=_+)I-w=5243=0-59=4+_)I*(+
   expiration: 86400000
-
-routes:
-  variables:
-    idNumber: "idNumber"
-  paths:
-    base: "/api/v1"
-    users: "/users"
-    login: "/auth/login"
-    userByIdNumber: "/users/{idNumber}"
-
 adapters:
   r2dbc:
     host: ${DB_HOST:localhost}
