@@ -1,5 +1,6 @@
 package co.com.crediya.auth.api;
 
+import co.com.crediya.auth.api.helper.RestConstants;
 import org.springframework.boot.actuate.endpoint.annotation.ReadOperation;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -7,7 +8,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;
 
-import co.com.crediya.auth.api.config.Routes;
 import co.com.crediya.auth.api.dto.CreateUserDTORequest;
 import co.com.crediya.auth.api.dto.FindAllUsersFiltersDTORequest;
 import co.com.crediya.auth.api.helper.UserRestMapper;
@@ -32,11 +32,9 @@ public class UserHandler {
   private final FindAllUsersUseCase findAllUsersUseCase;
   private final RequestValidator reqValidator;
   private final UserRestMapper restMapper;
-  private final Routes routes;
 
   @ReadOperation()
   public Mono<ServerResponse> listenCreateUserUseCase(ServerRequest req) {
-
     return reqValidator
         .validate(req, CreateUserDTORequest.class, User.class.getSimpleName())
         .map(restMapper::toCommand)
@@ -63,10 +61,9 @@ public class UserHandler {
     String idNumberVariable;
 
     try {
-      idNumberVariable = req.pathVariable(routes.getVariables().getIdNumber());
+      idNumberVariable = req.pathVariable(RestConstants.UserAPI.PathVar.ID_NUMBER);
     } catch (IllegalArgumentException ex) {
-      throw new MissingRequiredParam(
-          routes.getVariables().getIdNumber(), "Required to find user by idNumber");
+      throw new MissingRequiredParam(RestConstants.UserAPI.PathVar.ID_NUMBER, "Required to find user by idNumber");
     }
 
     return findByIdNumberUseCase
