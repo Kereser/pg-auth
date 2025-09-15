@@ -2,6 +2,7 @@ package co.com.crediya.auth.r2dbc.config;
 
 import java.time.Duration;
 
+import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,15 +11,22 @@ import io.r2dbc.pool.ConnectionPoolConfiguration;
 import io.r2dbc.postgresql.PostgresqlConnectionConfiguration;
 import io.r2dbc.postgresql.PostgresqlConnectionFactory;
 import io.r2dbc.postgresql.client.SSLMode;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 
 @Configuration
+@AllArgsConstructor
 public class PostgresSQLConnectionPool {
   public static final int INITIAL_SIZE = 12;
   public static final int MAX_SIZE = 15;
   public static final int MAX_IDLE_TIME = 120;
 
+  private final Environment env;
+
   @Bean
   public ConnectionPool getConnectionConfig(PostgresqlConnectionProperties properties) {
+    SSLMode sslMode = env.acceptsProfiles(Profiles.of("prod")) ? SSLMode.REQUIRE : SSLMode.DISABLE;
+
     PostgresqlConnectionConfiguration dbConfiguration =
         PostgresqlConnectionConfiguration.builder()
             .host(properties.host())
@@ -26,7 +34,7 @@ public class PostgresSQLConnectionPool {
             .database(properties.database())
             .username(properties.username())
             .password(properties.password())
-            .sslMode(SSLMode.REQUIRE)
+            .sslMode(sslMode)
             .build();
 
     ConnectionPoolConfiguration poolConfiguration =
