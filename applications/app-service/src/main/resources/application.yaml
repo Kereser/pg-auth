@@ -25,9 +25,9 @@ management:
       probes:
         enabled: true
 cors:
-  allowed-origins: "http://localhost:4200,http://localhost:8080,http://public-backend-alb-1896770312.us-east-2.elb.amazonaws.com"
+  allowed-origins: "http://localhost:4200,http://localhost:8080"
 jwt:
-  secret: Sikret00-2$$_32.,/>>/SfgdskjlXDSF<>????94534906--=_+)I-w=5243=0-59=4+_)I*(+
+  secret: ${JWT_SECRET}
   expiration: 86400000
 adapters:
   r2dbc:
