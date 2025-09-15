@@ -13,7 +13,6 @@ import co.com.crediya.auth.api.config.security.implementations.JwtSecurityContex
 import co.com.crediya.auth.api.config.security.implementations.UserDetailsServiceImp;
 import co.com.crediya.auth.api.config.security.utils.PasswordEncoderImp;
 import co.com.crediya.auth.api.helper.RestConstants;
-import co.com.crediya.auth.model.RoleConstants;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import reactor.core.publisher.Mono;
@@ -66,7 +65,7 @@ public class SecurityConfig {
         .pathMatchers(ACTUATOR_PATHS)
         .permitAll()
         .pathMatchers(RestConstants.UserAPI.USERS)
-        .hasAnyAuthority(RoleConstants.MANAGER, RoleConstants.ADMIN)
+        .permitAll() // Todo: Update this path after initial users are created
         .anyExchange()
         .authenticated();
   }
