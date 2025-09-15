@@ -1,7 +1,7 @@
 FROM amazoncorretto:21 AS builder
 WORKDIR /workspace
 
-COPY build.gradle settings.gradle gradlew ./
+COPY build.gradle settings.gradle main.gradle gradlew ./
 COPY gradle ./gradle
 RUN chmod +x ./gradlew && ./gradlew dependencies --no-daemon
 
